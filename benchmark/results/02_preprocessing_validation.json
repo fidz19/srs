@@ -1,0 +1,77 @@
+{
+  "pandas_sec": 69.26,
+  "spark_sec": 321.36,
+  "pandas_stats": {
+    "cleaned_events_rows": 2755641,
+    "all_interactions_rows": 2145179,
+    "train_interactions_rows": 1576808,
+    "val_interactions_rows": 295111,
+    "test_interactions_rows": 283272,
+    "category_features_rows": 1669,
+    "item_features_rows": 410963
+  },
+  "spark_stats": {
+    "cleaned_events_rows": 2755641,
+    "all_interactions_rows": 2145179,
+    "train_interactions_rows": 1576808,
+    "val_interactions_rows": 295111,
+    "test_interactions_rows": 283272,
+    "category_features_rows": 1669,
+    "item_features_rows": 410963
+  },
+  "validation": {
+    "row_count_match": true,
+    "tables": {
+      "user_item_interactions.parquet": {
+        "rows_pd": 2145179,
+        "rows_sp": 2145179,
+        "sums_match": true,
+        "sums_pd": {
+          "view_count": 2664218,
+          "addtocart_count": 68966,
+          "transaction_count": 22457,
+          "total_events": 2755641
+        }
+      },
+      "train_interactions.parquet": {
+        "rows_pd": 1576808,
+        "rows_sp": 1576808,
+        "sums_match": true,
+        "sums_pd": {
+          "view_count": 1965156,
+          "addtocart_count": 50238,
+          "transaction_count": 16586,
+          "total_events": 2031980
+        }
+      },
+      "validation_interactions.parquet": {
+        "rows_pd": 295111,
+        "rows_sp": 295111,
+        "sums_match": true,
+        "sums_pd": {
+          "view_count": 357329,
+          "addtocart_count": 9707,
+          "transaction_count": 3104,
+          "total_events": 370140
+        }
+      },
+      "test_interactions.parquet": {
+        "rows_pd": 283272,
+        "rows_sp": 283272,
+        "sums_match": true,
+        "sums_pd": {
+          "view_count": 341733,
+          "addtocart_count": 9021,
+          "transaction_count": 2767,
+          "total_events": 353521
+        }
+      }
+    },
+    "warm_start_check": {
+      "val_warm_users_total": 17909,
+      "val_warm_users_with_cart_or_tx": 698,
+      "test_warm_users_total": 12801,
+      "test_warm_users_with_cart_or_tx": 437
+    }
+  }
+}

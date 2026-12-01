@@ -1,0 +1,6 @@
+{
+  "cf_weight_scheme": "W1",
+  "best_alpha_overall": 0.3,
+  "best_alpha_hybrid_strict": 0.3,
+  "cbf_top_n_candidates": 500
+}

@@ -1,0 +1,9 @@
+{
+  "best_weight_scheme": "W1",
+  "weights": {
+    "view": 1.0,
+    "addtocart": 1.0,
+    "transaction": 1.0
+  },
+  "selection_criterion": "Validation Primary NDCG@10"
+}

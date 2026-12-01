@@ -1,0 +1,177 @@
+{
+  "runtime": {
+    "timestamp": "2026-11-29T16:00:24.556353",
+    "environment": "Google Colab",
+    "python_version": "3.13.18",
+    "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_cores_logical": 2,
+    "ram_total_gb": 12.67,
+    "ram_available_gb": 11.34,
+    "pandas_version": "2.2.3",
+    "numpy_version": "2.4.6"
+  },
+  "files": {
+    "events": {
+      "rows": 2756101,
+      "cols": 5,
+      "memory_mb": 223.9,
+      "exact_duplicates": 460,
+      "dtypes": {
+        "timestamp": "int64",
+        "visitorid": "int64",
+        "event": "object",
+        "itemid": "int64",
+        "transactionid": "float64"
+      },
+      "missing_count": {
+        "timestamp": 0,
+        "visitorid": 0,
+        "event": 0,
+        "itemid": 0,
+        "transactionid": 2733644
+      },
+      "missing_pct": {
+        "timestamp": 0.0,
+        "visitorid": 0.0,
+        "event": 0.0,
+        "itemid": 0.0,
+        "transactionid": 99.1852
+      }
+    },
+    "category_tree": {
+      "rows": 1669,
+      "cols": 2,
+      "memory_mb": 0.03,
+      "exact_duplicates": 0,
+      "dtypes": {
+        "categoryid": "int64",
+        "parentid": "float64"
+      },
+      "missing_count": {
+        "categoryid": 0,
+        "parentid": 25
+      },
+      "missing_pct": {
+        "categoryid": 0.0,
+        "parentid": 1.4979
+      }
+    },
+    "item_props_1": {
+      "rows": 10999999,
+      "cols": 4,
+      "estimated_memory_mb": 1419.01,
+      "dtypes": {
+        "timestamp": "int64",
+        "itemid": "int64",
+        "property": "object",
+        "value": "object"
+      },
+      "missing_count": {
+        "timestamp": 0,
+        "itemid": 0,
+        "property": 0,
+        "value": 0
+      }
+    },
+    "item_props_2": {
+      "rows": 9275903,
+      "cols": 4,
+      "estimated_memory_mb": 1197.1,
+      "dtypes": {
+        "timestamp": "int64",
+        "itemid": "int64",
+        "property": "object",
+        "value": "object"
+      },
+      "missing_count": {
+        "timestamp": 0,
+        "itemid": 0,
+        "property": 0,
+        "value": 0
+      }
+    }
+  },
+  "events_analysis": {
+    "event_distribution": {
+      "view": 2664312,
+      "addtocart": 69332,
+      "transaction": 22457
+    },
+    "event_distribution_pct": {
+      "view": 96.67,
+      "addtocart": 2.52,
+      "transaction": 0.81
+    },
+    "non_null_transactionid_by_event": {
+      "addtocart": 0,
+      "transaction": 22457,
+      "view": 0
+    },
+    "date_min": "2015-05-03 03:00:04.384000+00:00",
+    "date_max": "2015-09-18 02:59:47.788000+00:00",
+    "duration_days": 137,
+    "monthly_events": {
+      "2015-05": {
+        "addtocart": 14369,
+        "transaction": 4611,
+        "view": 571672
+      },
+      "2015-06": {
+        "addtocart": 15095,
+        "transaction": 5043,
+        "view": 590255
+      },
+      "2015-07": {
+        "addtocart": 17362,
+        "transaction": 5802,
+        "view": 674820
+      },
+      "2015-08": {
+        "addtocart": 14825,
+        "transaction": 4632,
+        "view": 533905
+      },
+      "2015-09": {
+        "addtocart": 7681,
+        "transaction": 2369,
+        "view": 293660
+      }
+    },
+    "unique_users": 1407580,
+    "unique_items": 235061,
+    "unique_user_item_pairs": 2145179,
+    "sparsity": 0.9999935164947027,
+    "users_gte_2_events": 406020,
+    "users_gte_5_events": 81620,
+    "users_with_cart_or_tx": 38865,
+    "users_with_tx": 11719
+  },
+  "metadata_analysis": {
+    "total_rows_combined": 20275902,
+    "exact_duplicates_combined": 0,
+    "unique_items_in_metadata": 417053,
+    "event_item_metadata_coverage_pct": 78.81,
+    "event_item_category_coverage_pct": 78.81,
+    "unique_categories_in_props": 1242,
+    "categories_matched_in_tree": 1212,
+    "unique_properties": 1104,
+    "top_10_properties": {
+      "888": 3000398,
+      "790": 1790516,
+      "available": 1503639,
+      "categoryid": 788214,
+      "6": 631471,
+      "283": 597419,
+      "776": 574220,
+      "678": 481966,
+      "364": 476486,
+      "202": 448938
+    },
+    "items_changing_category": 23352,
+    "items_changing_category_pct": 5.6,
+    "items_changing_availability": 67001,
+    "items_changing_availability_pct": 16.07,
+    "prop_date_min": "2015-05-10 03:00:00+00:00",
+    "prop_date_max": "2015-09-13 03:00:00+00:00"
+  }
+}

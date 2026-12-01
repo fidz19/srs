@@ -1,0 +1,212 @@
+{
+  "runtime": {
+    "timestamp": "2026-11-29T18:10:33.150430",
+    "environment": "Google Colab (single-node local[*])",
+    "python_version": "3.13.18",
+    "cpu_cores_logical": 2,
+    "ram_total_gb": 12.67,
+    "pandas_version": "2.2.3",
+    "pyspark_version": "4.0.5",
+    "n_repeats": 5
+  },
+  "output_consistency": {
+    "25": {
+      "exact_match": true,
+      "pandas": {
+        "val_cleaned_events_rows": 688929,
+        "val_enriched_rows": 534973,
+        "val_item_features_rows": 188742,
+        "val_sum_view": 666127,
+        "val_sum_cart": 17108,
+        "val_sum_tx": 5694
+      },
+      "pyspark": {
+        "val_cleaned_events_rows": 688929,
+        "val_enriched_rows": 534973,
+        "val_item_features_rows": 188742,
+        "val_sum_view": 666127,
+        "val_sum_cart": 17108,
+        "val_sum_tx": 5694
+      }
+    },
+    "50": {
+      "exact_match": true,
+      "pandas": {
+        "val_cleaned_events_rows": 1377814,
+        "val_enriched_rows": 1078780,
+        "val_item_features_rows": 313689,
+        "val_sum_view": 1331314,
+        "val_sum_cart": 35122,
+        "val_sum_tx": 11378
+      },
+      "pyspark": {
+        "val_cleaned_events_rows": 1377814,
+        "val_enriched_rows": 1078780,
+        "val_item_features_rows": 313689,
+        "val_sum_view": 1331314,
+        "val_sum_cart": 35122,
+        "val_sum_tx": 11378
+      }
+    },
+    "75": {
+      "exact_match": true,
+      "pandas": {
+        "val_cleaned_events_rows": 2066751,
+        "val_enriched_rows": 1610460,
+        "val_item_features_rows": 388005,
+        "val_sum_view": 1998107,
+        "val_sum_cart": 51902,
+        "val_sum_tx": 16742
+      },
+      "pyspark": {
+        "val_cleaned_events_rows": 2066751,
+        "val_enriched_rows": 1610460,
+        "val_item_features_rows": 388005,
+        "val_sum_view": 1998107,
+        "val_sum_cart": 51902,
+        "val_sum_tx": 16742
+      }
+    },
+    "100": {
+      "exact_match": true,
+      "pandas": {
+        "val_cleaned_events_rows": 2755641,
+        "val_enriched_rows": 2145179,
+        "val_item_features_rows": 410963,
+        "val_sum_view": 2664218,
+        "val_sum_cart": 68966,
+        "val_sum_tx": 22457
+      },
+      "pyspark": {
+        "val_cleaned_events_rows": 2755641,
+        "val_enriched_rows": 2145179,
+        "val_item_features_rows": 410963,
+        "val_sum_view": 2664218,
+        "val_sum_cart": 68966,
+        "val_sum_tx": 22457
+      }
+    }
+  },
+  "summary_table": [
+    {
+      "framework": "pandas",
+      "sample_pct": 25,
+      "total_input_rows": 5758000,
+      "n_runs": 5,
+      "total_sec_median": 6.852,
+      "total_sec_iqr": 2.827,
+      "total_sec_std": 1.536,
+      "read_sec_median": 4.518,
+      "transform_sec_median": 1.601,
+      "write_sec_median": 0.665,
+      "peak_memory_mb_median": 525.46,
+      "delta_memory_mb_median": 195.63,
+      "throughput_median": 840289.53
+    },
+    {
+      "framework": "pandas",
+      "sample_pct": 50,
+      "total_input_rows": 11516001,
+      "n_runs": 5,
+      "total_sec_median": 16.049,
+      "total_sec_iqr": 0.196,
+      "total_sec_std": 0.429,
+      "read_sec_median": 11.523,
+      "transform_sec_median": 3.238,
+      "write_sec_median": 1.277,
+      "peak_memory_mb_median": 724.79,
+      "delta_memory_mb_median": 346.3,
+      "throughput_median": 717548.09
+    },
+    {
+      "framework": "pandas",
+      "sample_pct": 75,
+      "total_input_rows": 17274001,
+      "n_runs": 5,
+      "total_sec_median": 23.41,
+      "total_sec_iqr": 0.393,
+      "total_sec_std": 1.022,
+      "read_sec_median": 15.986,
+      "transform_sec_median": 5.627,
+      "write_sec_median": 1.823,
+      "peak_memory_mb_median": 915.65,
+      "delta_memory_mb_median": 529.62,
+      "throughput_median": 737880.38
+    },
+    {
+      "framework": "pandas",
+      "sample_pct": 100,
+      "total_input_rows": 23032003,
+      "n_runs": 5,
+      "total_sec_median": 31.75,
+      "total_sec_iqr": 0.547,
+      "total_sec_std": 0.561,
+      "read_sec_median": 20.765,
+      "transform_sec_median": 7.948,
+      "write_sec_median": 2.966,
+      "peak_memory_mb_median": 1081.37,
+      "delta_memory_mb_median": 706.59,
+      "throughput_median": 725428.84
+    },
+    {
+      "framework": "pyspark",
+      "sample_pct": 25,
+      "total_input_rows": 5758000,
+      "n_runs": 5,
+      "total_sec_median": 35.91,
+      "total_sec_iqr": 5.279,
+      "total_sec_std": 3.631,
+      "read_sec_median": 14.572,
+      "transform_sec_median": 15.755,
+      "write_sec_median": 5.035,
+      "peak_memory_mb_median": 2488.16,
+      "delta_memory_mb_median": 84.34,
+      "throughput_median": 160343.97
+    },
+    {
+      "framework": "pyspark",
+      "sample_pct": 50,
+      "total_input_rows": 11516001,
+      "n_runs": 5,
+      "total_sec_median": 53.494,
+      "total_sec_iqr": 5.366,
+      "total_sec_std": 3.291,
+      "read_sec_median": 25.203,
+      "transform_sec_median": 22.687,
+      "write_sec_median": 5.8,
+      "peak_memory_mb_median": 2754.11,
+      "delta_memory_mb_median": 135.66,
+      "throughput_median": 215276.9
+    },
+    {
+      "framework": "pyspark",
+      "sample_pct": 75,
+      "total_input_rows": 17274001,
+      "n_runs": 5,
+      "total_sec_median": 77.405,
+      "total_sec_iqr": 1.705,
+      "total_sec_std": 7.533,
+      "read_sec_median": 39.714,
+      "transform_sec_median": 30.613,
+      "write_sec_median": 6.658,
+      "peak_memory_mb_median": 3325.81,
+      "delta_memory_mb_median": 869.57,
+      "throughput_median": 223162.74
+    },
+    {
+      "framework": "pyspark",
+      "sample_pct": 100,
+      "total_input_rows": 23032003,
+      "n_runs": 5,
+      "total_sec_median": 96.96,
+      "total_sec_iqr": 0.728,
+      "total_sec_std": 3.614,
+      "read_sec_median": 51.231,
+      "transform_sec_median": 36.798,
+      "write_sec_median": 9.891,
+      "peak_memory_mb_median": 3320.91,
+      "delta_memory_mb_median": 74.0,
+      "throughput_median": 237540.06
+    }
+  ]
+}

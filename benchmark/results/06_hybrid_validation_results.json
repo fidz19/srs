@@ -1,0 +1,1014 @@
+{
+  "experiment_ids": [
+    "E4",
+    "E5"
+  ],
+  "cf_weight_scheme": "W1",
+  "precompute_sec": 4.54,
+  "best_alpha_overall": 0.3,
+  "best_alpha_hybrid_strict": 0.3,
+  "selection_criterion": "Validation Primary NDCG@10 (tie-break: Recall@10, MAP@10)",
+  "alpha_sweep": {
+    "0.0": {
+      "alpha": 0.0,
+      "fallback_info": {
+        "alpha": 0.0,
+        "total_users": 567,
+        "users_needing_fallback": 29,
+        "fallback_rate_pct": 5.11
+      },
+      "val_primary": {
+        "n_evaluated_users": 567,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.003175,
+            "precision_std": 0.024997,
+            "recall_mean": 0.011376,
+            "recall_std": 0.09875,
+            "ndcg_mean": 0.008202,
+            "ndcg_std": 0.075024,
+            "map_mean": 0.006552,
+            "map_std": 0.067787,
+            "catalog_coverage": 0.007407,
+            "unique_items_recommended": 1522
+          },
+          "@10": {
+            "precision_mean": 0.002646,
+            "precision_std": 0.016048,
+            "recall_mean": 0.019438,
+            "recall_std": 0.130414,
+            "ndcg_mean": 0.010968,
+            "ndcg_std": 0.080071,
+            "map_mean": 0.007652,
+            "map_std": 0.068751,
+            "catalog_coverage": 0.014284,
+            "unique_items_recommended": 2935
+          },
+          "@20": {
+            "precision_mean": 0.001411,
+            "precision_std": 0.00828,
+            "recall_mean": 0.021202,
+            "recall_std": 0.136747,
+            "ndcg_mean": 0.011408,
+            "ndcg_std": 0.080749,
+            "map_mean": 0.007781,
+            "map_std": 0.068811,
+            "catalog_coverage": 0.0276,
+            "unique_items_recommended": 5671
+          }
+        }
+      },
+      "val_tx_only": {
+        "n_evaluated_users": 214,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.000935,
+            "precision_std": 0.01364,
+            "recall_mean": 0.001558,
+            "recall_std": 0.022733,
+            "ndcg_mean": 0.001384,
+            "ndcg_std": 0.020192,
+            "map_mean": 0.000779,
+            "map_std": 0.011366,
+            "catalog_coverage": 0.003582,
+            "unique_items_recommended": 736
+          },
+          "@10": {
+            "precision_mean": 0.001402,
+            "precision_std": 0.011757,
+            "recall_mean": 0.008567,
+            "recall_std": 0.07929,
+            "ndcg_mean": 0.003653,
+            "ndcg_std": 0.031288,
+            "map_mean": 0.001558,
+            "map_std": 0.014124,
+            "catalog_coverage": 0.006974,
+            "unique_items_recommended": 1433
+          },
+          "@20": {
+            "precision_mean": 0.000701,
+            "precision_std": 0.005878,
+            "recall_mean": 0.008567,
+            "recall_std": 0.07929,
+            "ndcg_mean": 0.003653,
+            "ndcg_std": 0.031288,
+            "map_mean": 0.001558,
+            "map_std": 0.014124,
+            "catalog_coverage": 0.013501,
+            "unique_items_recommended": 2774
+          }
+        }
+      }
+    },
+    "0.1": {
+      "alpha": 0.1,
+      "fallback_info": {
+        "alpha": 0.1,
+        "total_users": 567,
+        "users_needing_fallback": 16,
+        "fallback_rate_pct": 2.82
+      },
+      "val_primary": {
+        "n_evaluated_users": 567,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.01164,
+            "precision_std": 0.048308,
+            "recall_mean": 0.047443,
+            "recall_std": 0.205671,
+            "ndcg_mean": 0.032863,
+            "ndcg_std": 0.14967,
+            "map_mean": 0.026562,
+            "map_std": 0.134737,
+            "catalog_coverage": 0.012274,
+            "unique_items_recommended": 2522
+          },
+          "@10": {
+            "precision_mean": 0.00776,
+            "precision_std": 0.027406,
+            "recall_mean": 0.063316,
+            "recall_std": 0.235239,
+            "ndcg_mean": 0.038256,
+            "ndcg_std": 0.153784,
+            "map_mean": 0.028717,
+            "map_std": 0.135338,
+            "catalog_coverage": 0.023269,
+            "unique_items_recommended": 4781
+          },
+          "@20": {
+            "precision_mean": 0.005203,
+            "precision_std": 0.01611,
+            "recall_mean": 0.08117,
+            "recall_std": 0.262029,
+            "ndcg_mean": 0.043147,
+            "ndcg_std": 0.15637,
+            "map_mean": 0.029993,
+            "map_std": 0.135428,
+            "catalog_coverage": 0.043301,
+            "unique_items_recommended": 8897
+          }
+        }
+      },
+      "val_tx_only": {
+        "n_evaluated_users": 214,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.014019,
+            "precision_std": 0.054599,
+            "recall_mean": 0.060748,
+            "recall_std": 0.234479,
+            "ndcg_mean": 0.045279,
+            "ndcg_std": 0.186838,
+            "map_mean": 0.039408,
+            "map_std": 0.176448,
+            "catalog_coverage": 0.004852,
+            "unique_items_recommended": 997
+          },
+          "@10": {
+            "precision_mean": 0.007944,
+            "precision_std": 0.028718,
+            "recall_mean": 0.070093,
+            "recall_std": 0.251204,
+            "ndcg_mean": 0.048294,
+            "ndcg_std": 0.188705,
+            "map_mean": 0.040654,
+            "map_std": 0.176665,
+            "catalog_coverage": 0.009432,
+            "unique_items_recommended": 1938
+          },
+          "@20": {
+            "precision_mean": 0.005374,
+            "precision_std": 0.016223,
+            "recall_mean": 0.091155,
+            "recall_std": 0.282077,
+            "ndcg_mean": 0.053763,
+            "ndcg_std": 0.190517,
+            "map_mean": 0.042011,
+            "map_std": 0.176585,
+            "catalog_coverage": 0.0181,
+            "unique_items_recommended": 3719
+          }
+        }
+      }
+    },
+    "0.2": {
+      "alpha": 0.2,
+      "fallback_info": {
+        "alpha": 0.2,
+        "total_users": 567,
+        "users_needing_fallback": 16,
+        "fallback_rate_pct": 2.82
+      },
+      "val_primary": {
+        "n_evaluated_users": 567,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.011993,
+            "precision_std": 0.048947,
+            "recall_mean": 0.048325,
+            "recall_std": 0.206535,
+            "ndcg_mean": 0.033403,
+            "ndcg_std": 0.150103,
+            "map_mean": 0.026856,
+            "map_std": 0.13486,
+            "catalog_coverage": 0.012274,
+            "unique_items_recommended": 2522
+          },
+          "@10": {
+            "precision_mean": 0.007937,
+            "precision_std": 0.027676,
+            "recall_mean": 0.064198,
+            "recall_std": 0.235937,
+            "ndcg_mean": 0.038797,
+            "ndcg_std": 0.154187,
+            "map_mean": 0.029011,
+            "map_std": 0.135456,
+            "catalog_coverage": 0.023264,
+            "unique_items_recommended": 4780
+          },
+          "@20": {
+            "precision_mean": 0.005291,
+            "precision_std": 0.016218,
+            "recall_mean": 0.082051,
+            "recall_std": 0.262595,
+            "ndcg_mean": 0.043681,
+            "ndcg_std": 0.156744,
+            "map_mean": 0.030282,
+            "map_std": 0.135543,
+            "catalog_coverage": 0.043277,
+            "unique_items_recommended": 8892
+          }
+        }
+      },
+      "val_tx_only": {
+        "n_evaluated_users": 214,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.014019,
+            "precision_std": 0.054599,
+            "recall_mean": 0.060748,
+            "recall_std": 0.234479,
+            "ndcg_mean": 0.045279,
+            "ndcg_std": 0.186838,
+            "map_mean": 0.039408,
+            "map_std": 0.176448,
+            "catalog_coverage": 0.004852,
+            "unique_items_recommended": 997
+          },
+          "@10": {
+            "precision_mean": 0.007944,
+            "precision_std": 0.028718,
+            "recall_mean": 0.070093,
+            "recall_std": 0.251204,
+            "ndcg_mean": 0.048294,
+            "ndcg_std": 0.188705,
+            "map_mean": 0.040654,
+            "map_std": 0.176665,
+            "catalog_coverage": 0.009442,
+            "unique_items_recommended": 1940
+          },
+          "@20": {
+            "precision_mean": 0.005374,
+            "precision_std": 0.016223,
+            "recall_mean": 0.091155,
+            "recall_std": 0.282077,
+            "ndcg_mean": 0.053763,
+            "ndcg_std": 0.190517,
+            "map_mean": 0.042011,
+            "map_std": 0.176585,
+            "catalog_coverage": 0.018081,
+            "unique_items_recommended": 3715
+          }
+        }
+      }
+    },
+    "0.3": {
+      "alpha": 0.3,
+      "fallback_info": {
+        "alpha": 0.3,
+        "total_users": 567,
+        "users_needing_fallback": 16,
+        "fallback_rate_pct": 2.82
+      },
+      "val_primary": {
+        "n_evaluated_users": 567,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.011993,
+            "precision_std": 0.048947,
+            "recall_mean": 0.048325,
+            "recall_std": 0.206535,
+            "ndcg_mean": 0.033944,
+            "ndcg_std": 0.151631,
+            "map_mean": 0.027444,
+            "map_std": 0.136188,
+            "catalog_coverage": 0.012279,
+            "unique_items_recommended": 2523
+          },
+          "@10": {
+            "precision_mean": 0.007937,
+            "precision_std": 0.027676,
+            "recall_mean": 0.064198,
+            "recall_std": 0.235937,
+            "ndcg_mean": 0.039338,
+            "ndcg_std": 0.155656,
+            "map_mean": 0.029599,
+            "map_std": 0.13677,
+            "catalog_coverage": 0.023249,
+            "unique_items_recommended": 4777
+          },
+          "@20": {
+            "precision_mean": 0.005291,
+            "precision_std": 0.016218,
+            "recall_mean": 0.082051,
+            "recall_std": 0.262595,
+            "ndcg_mean": 0.044222,
+            "ndcg_std": 0.158172,
+            "map_mean": 0.03087,
+            "map_std": 0.13685,
+            "catalog_coverage": 0.043228,
+            "unique_items_recommended": 8882
+          }
+        }
+      },
+      "val_tx_only": {
+        "n_evaluated_users": 214,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.014019,
+            "precision_std": 0.054599,
+            "recall_mean": 0.060748,
+            "recall_std": 0.234479,
+            "ndcg_mean": 0.045279,
+            "ndcg_std": 0.186838,
+            "map_mean": 0.039408,
+            "map_std": 0.176448,
+            "catalog_coverage": 0.004857,
+            "unique_items_recommended": 998
+          },
+          "@10": {
+            "precision_mean": 0.007944,
+            "precision_std": 0.028718,
+            "recall_mean": 0.070093,
+            "recall_std": 0.251204,
+            "ndcg_mean": 0.048294,
+            "ndcg_std": 0.188705,
+            "map_mean": 0.040654,
+            "map_std": 0.176665,
+            "catalog_coverage": 0.009437,
+            "unique_items_recommended": 1939
+          },
+          "@20": {
+            "precision_mean": 0.005374,
+            "precision_std": 0.016223,
+            "recall_mean": 0.091155,
+            "recall_std": 0.282077,
+            "ndcg_mean": 0.053763,
+            "ndcg_std": 0.190517,
+            "map_mean": 0.042011,
+            "map_std": 0.176585,
+            "catalog_coverage": 0.018076,
+            "unique_items_recommended": 3714
+          }
+        }
+      }
+    },
+    "0.4": {
+      "alpha": 0.4,
+      "fallback_info": {
+        "alpha": 0.4,
+        "total_users": 567,
+        "users_needing_fallback": 16,
+        "fallback_rate_pct": 2.82
+      },
+      "val_primary": {
+        "n_evaluated_users": 567,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.011993,
+            "precision_std": 0.048947,
+            "recall_mean": 0.048325,
+            "recall_std": 0.206535,
+            "ndcg_mean": 0.033293,
+            "ndcg_std": 0.148237,
+            "map_mean": 0.026562,
+            "map_std": 0.131424,
+            "catalog_coverage": 0.012265,
+            "unique_items_recommended": 2520
+          },
+          "@10": {
+            "precision_mean": 0.007937,
+            "precision_std": 0.027676,
+            "recall_mean": 0.064198,
+            "recall_std": 0.235937,
+            "ndcg_mean": 0.038661,
+            "ndcg_std": 0.152329,
+            "map_mean": 0.028693,
+            "map_std": 0.132024,
+            "catalog_coverage": 0.02322,
+            "unique_items_recommended": 4771
+          },
+          "@20": {
+            "precision_mean": 0.005379,
+            "precision_std": 0.016324,
+            "recall_mean": 0.082933,
+            "recall_std": 0.263157,
+            "ndcg_mean": 0.043791,
+            "ndcg_std": 0.154962,
+            "map_mean": 0.030008,
+            "map_std": 0.132109,
+            "catalog_coverage": 0.043194,
+            "unique_items_recommended": 8875
+          }
+        }
+      },
+      "val_tx_only": {
+        "n_evaluated_users": 214,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.014019,
+            "precision_std": 0.054599,
+            "recall_mean": 0.060748,
+            "recall_std": 0.234479,
+            "ndcg_mean": 0.043554,
+            "ndcg_std": 0.17958,
+            "map_mean": 0.037072,
+            "map_std": 0.166757,
+            "catalog_coverage": 0.004857,
+            "unique_items_recommended": 998
+          },
+          "@10": {
+            "precision_mean": 0.007944,
+            "precision_std": 0.028718,
+            "recall_mean": 0.070093,
+            "recall_std": 0.251204,
+            "ndcg_mean": 0.046569,
+            "ndcg_std": 0.18155,
+            "map_mean": 0.038318,
+            "map_std": 0.167005,
+            "catalog_coverage": 0.009437,
+            "unique_items_recommended": 1939
+          },
+          "@20": {
+            "precision_mean": 0.005374,
+            "precision_std": 0.016223,
+            "recall_mean": 0.091155,
+            "recall_std": 0.282077,
+            "ndcg_mean": 0.052038,
+            "ndcg_std": 0.183485,
+            "map_mean": 0.039675,
+            "map_std": 0.166938,
+            "catalog_coverage": 0.018066,
+            "unique_items_recommended": 3712
+          }
+        }
+      }
+    },
+    "0.5": {
+      "alpha": 0.5,
+      "fallback_info": {
+        "alpha": 0.5,
+        "total_users": 567,
+        "users_needing_fallback": 16,
+        "fallback_rate_pct": 2.82
+      },
+      "val_primary": {
+        "n_evaluated_users": 567,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.011993,
+            "precision_std": 0.048947,
+            "recall_mean": 0.048325,
+            "recall_std": 0.206535,
+            "ndcg_mean": 0.033293,
+            "ndcg_std": 0.148237,
+            "map_mean": 0.026562,
+            "map_std": 0.131424,
+            "catalog_coverage": 0.01226,
+            "unique_items_recommended": 2519
+          },
+          "@10": {
+            "precision_mean": 0.007937,
+            "precision_std": 0.027676,
+            "recall_mean": 0.064198,
+            "recall_std": 0.235937,
+            "ndcg_mean": 0.038661,
+            "ndcg_std": 0.152329,
+            "map_mean": 0.028693,
+            "map_std": 0.132024,
+            "catalog_coverage": 0.02321,
+            "unique_items_recommended": 4769
+          },
+          "@20": {
+            "precision_mean": 0.005379,
+            "precision_std": 0.016324,
+            "recall_mean": 0.082933,
+            "recall_std": 0.263157,
+            "ndcg_mean": 0.043837,
+            "ndcg_std": 0.154995,
+            "map_mean": 0.030037,
+            "map_std": 0.13211,
+            "catalog_coverage": 0.043068,
+            "unique_items_recommended": 8849
+          }
+        }
+      },
+      "val_tx_only": {
+        "n_evaluated_users": 214,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.014019,
+            "precision_std": 0.054599,
+            "recall_mean": 0.060748,
+            "recall_std": 0.234479,
+            "ndcg_mean": 0.043554,
+            "ndcg_std": 0.17958,
+            "map_mean": 0.037072,
+            "map_std": 0.166757,
+            "catalog_coverage": 0.004847,
+            "unique_items_recommended": 996
+          },
+          "@10": {
+            "precision_mean": 0.007944,
+            "precision_std": 0.028718,
+            "recall_mean": 0.070093,
+            "recall_std": 0.251204,
+            "ndcg_mean": 0.046569,
+            "ndcg_std": 0.18155,
+            "map_mean": 0.038318,
+            "map_std": 0.167005,
+            "catalog_coverage": 0.009442,
+            "unique_items_recommended": 1940
+          },
+          "@20": {
+            "precision_mean": 0.005374,
+            "precision_std": 0.016223,
+            "recall_mean": 0.091155,
+            "recall_std": 0.282077,
+            "ndcg_mean": 0.052038,
+            "ndcg_std": 0.183485,
+            "map_mean": 0.039675,
+            "map_std": 0.166938,
+            "catalog_coverage": 0.018056,
+            "unique_items_recommended": 3710
+          }
+        }
+      }
+    },
+    "0.6": {
+      "alpha": 0.6,
+      "fallback_info": {
+        "alpha": 0.6,
+        "total_users": 567,
+        "users_needing_fallback": 16,
+        "fallback_rate_pct": 2.82
+      },
+      "val_primary": {
+        "n_evaluated_users": 567,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.011287,
+            "precision_std": 0.047657,
+            "recall_mean": 0.043101,
+            "recall_std": 0.194541,
+            "ndcg_mean": 0.030486,
+            "ndcg_std": 0.140799,
+            "map_mean": 0.024123,
+            "map_std": 0.124083,
+            "catalog_coverage": 0.012153,
+            "unique_items_recommended": 2497
+          },
+          "@10": {
+            "precision_mean": 0.007937,
+            "precision_std": 0.027676,
+            "recall_mean": 0.06162,
+            "recall_std": 0.230014,
+            "ndcg_mean": 0.036549,
+            "ndcg_std": 0.145521,
+            "map_mean": 0.026425,
+            "map_std": 0.124688,
+            "catalog_coverage": 0.022758,
+            "unique_items_recommended": 4676
+          },
+          "@20": {
+            "precision_mean": 0.005203,
+            "precision_std": 0.015834,
+            "recall_mean": 0.079141,
+            "recall_std": 0.257158,
+            "ndcg_mean": 0.041048,
+            "ndcg_std": 0.147704,
+            "map_mean": 0.027484,
+            "map_std": 0.124688,
+            "catalog_coverage": 0.041277,
+            "unique_items_recommended": 8481
+          }
+        }
+      },
+      "val_tx_only": {
+        "n_evaluated_users": 214,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.014019,
+            "precision_std": 0.054599,
+            "recall_mean": 0.056386,
+            "recall_std": 0.225476,
+            "ndcg_mean": 0.040466,
+            "ndcg_std": 0.168443,
+            "map_mean": 0.033333,
+            "map_std": 0.153575,
+            "catalog_coverage": 0.004789,
+            "unique_items_recommended": 984
+          },
+          "@10": {
+            "precision_mean": 0.008411,
+            "precision_std": 0.029391,
+            "recall_mean": 0.070405,
+            "recall_std": 0.251158,
+            "ndcg_mean": 0.044399,
+            "ndcg_std": 0.170811,
+            "map_mean": 0.034696,
+            "map_std": 0.153629,
+            "catalog_coverage": 0.009199,
+            "unique_items_recommended": 1890
+          },
+          "@20": {
+            "precision_mean": 0.005607,
+            "precision_std": 0.016501,
+            "recall_mean": 0.091526,
+            "recall_std": 0.281996,
+            "ndcg_mean": 0.049699,
+            "ndcg_std": 0.17279,
+            "map_mean": 0.035936,
+            "map_std": 0.153542,
+            "catalog_coverage": 0.017331,
+            "unique_items_recommended": 3561
+          }
+        }
+      }
+    },
+    "0.7": {
+      "alpha": 0.7,
+      "fallback_info": {
+        "alpha": 0.7,
+        "total_users": 567,
+        "users_needing_fallback": 16,
+        "fallback_rate_pct": 2.82
+      },
+      "val_primary": {
+        "n_evaluated_users": 567,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.011287,
+            "precision_std": 0.047657,
+            "recall_mean": 0.044512,
+            "recall_std": 0.198533,
+            "ndcg_mean": 0.030325,
+            "ndcg_std": 0.139692,
+            "map_mean": 0.023755,
+            "map_std": 0.122502,
+            "catalog_coverage": 0.011413,
+            "unique_items_recommended": 2345
+          },
+          "@10": {
+            "precision_mean": 0.006878,
+            "precision_std": 0.025996,
+            "recall_mean": 0.053656,
+            "recall_std": 0.217683,
+            "ndcg_mean": 0.033227,
+            "ndcg_std": 0.141896,
+            "map_mean": 0.024774,
+            "map_std": 0.122692,
+            "catalog_coverage": 0.020845,
+            "unique_items_recommended": 4283
+          },
+          "@20": {
+            "precision_mean": 0.004762,
+            "precision_std": 0.015266,
+            "recall_mean": 0.072086,
+            "recall_std": 0.247031,
+            "ndcg_mean": 0.038095,
+            "ndcg_std": 0.144485,
+            "map_mean": 0.025984,
+            "map_std": 0.122742,
+            "catalog_coverage": 0.037514,
+            "unique_items_recommended": 7708
+          }
+        }
+      },
+      "val_tx_only": {
+        "n_evaluated_users": 214,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.014953,
+            "precision_std": 0.056044,
+            "recall_mean": 0.061059,
+            "recall_std": 0.234443,
+            "ndcg_mean": 0.041867,
+            "ndcg_std": 0.168619,
+            "map_mean": 0.033723,
+            "map_std": 0.152322,
+            "catalog_coverage": 0.004448,
+            "unique_items_recommended": 914
+          },
+          "@10": {
+            "precision_mean": 0.008411,
+            "precision_std": 0.029391,
+            "recall_mean": 0.065826,
+            "recall_std": 0.242968,
+            "ndcg_mean": 0.043211,
+            "ndcg_std": 0.168971,
+            "map_mean": 0.03399,
+            "map_std": 0.152119,
+            "catalog_coverage": 0.00843,
+            "unique_items_recommended": 1732
+          },
+          "@20": {
+            "precision_mean": 0.005374,
+            "precision_std": 0.016223,
+            "recall_mean": 0.086854,
+            "recall_std": 0.275105,
+            "ndcg_mean": 0.04853,
+            "ndcg_std": 0.171432,
+            "map_mean": 0.035442,
+            "map_std": 0.152115,
+            "catalog_coverage": 0.015516,
+            "unique_items_recommended": 3188
+          }
+        }
+      }
+    },
+    "0.8": {
+      "alpha": 0.8,
+      "fallback_info": {
+        "alpha": 0.8,
+        "total_users": 567,
+        "users_needing_fallback": 16,
+        "fallback_rate_pct": 2.82
+      },
+      "val_primary": {
+        "n_evaluated_users": 567,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.009877,
+            "precision_std": 0.044932,
+            "recall_mean": 0.037458,
+            "recall_std": 0.181491,
+            "ndcg_mean": 0.026759,
+            "ndcg_std": 0.13204,
+            "map_mean": 0.021198,
+            "map_std": 0.115749,
+            "catalog_coverage": 0.010751,
+            "unique_items_recommended": 2209
+          },
+          "@10": {
+            "precision_mean": 0.006878,
+            "precision_std": 0.025996,
+            "recall_mean": 0.053656,
+            "recall_std": 0.217683,
+            "ndcg_mean": 0.031946,
+            "ndcg_std": 0.136676,
+            "map_mean": 0.023163,
+            "map_std": 0.116355,
+            "catalog_coverage": 0.019643,
+            "unique_items_recommended": 4036
+          },
+          "@20": {
+            "precision_mean": 0.004321,
+            "precision_std": 0.014961,
+            "recall_mean": 0.065119,
+            "recall_std": 0.236785,
+            "ndcg_mean": 0.03484,
+            "ndcg_std": 0.138356,
+            "map_mean": 0.023817,
+            "map_std": 0.116373,
+            "catalog_coverage": 0.03476,
+            "unique_items_recommended": 7142
+          }
+        }
+      },
+      "val_tx_only": {
+        "n_evaluated_users": 214,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.01215,
+            "precision_std": 0.051538,
+            "recall_mean": 0.04704,
+            "recall_std": 0.206058,
+            "ndcg_mean": 0.033169,
+            "ndcg_std": 0.150595,
+            "map_mean": 0.026713,
+            "map_std": 0.135531,
+            "catalog_coverage": 0.004225,
+            "unique_items_recommended": 868
+          },
+          "@10": {
+            "precision_mean": 0.008879,
+            "precision_std": 0.030041,
+            "recall_mean": 0.070498,
+            "recall_std": 0.251136,
+            "ndcg_mean": 0.040476,
+            "ndcg_std": 0.155844,
+            "map_mean": 0.029395,
+            "map_std": 0.136003,
+            "catalog_coverage": 0.008011,
+            "unique_items_recommended": 1646
+          },
+          "@20": {
+            "precision_mean": 0.004907,
+            "precision_std": 0.01637,
+            "recall_mean": 0.074393,
+            "recall_std": 0.255403,
+            "ndcg_mean": 0.041337,
+            "ndcg_std": 0.156476,
+            "map_mean": 0.029526,
+            "map_std": 0.13603,
+            "catalog_coverage": 0.014499,
+            "unique_items_recommended": 2979
+          }
+        }
+      }
+    },
+    "0.9": {
+      "alpha": 0.9,
+      "fallback_info": {
+        "alpha": 0.9,
+        "total_users": 567,
+        "users_needing_fallback": 16,
+        "fallback_rate_pct": 2.82
+      },
+      "val_primary": {
+        "n_evaluated_users": 567,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.008818,
+            "precision_std": 0.042743,
+            "recall_mean": 0.035547,
+            "recall_std": 0.17981,
+            "ndcg_mean": 0.023038,
+            "ndcg_std": 0.11885,
+            "map_mean": 0.017524,
+            "map_std": 0.09988,
+            "catalog_coverage": 0.010303,
+            "unique_items_recommended": 2117
+          },
+          "@10": {
+            "precision_mean": 0.005996,
+            "precision_std": 0.025184,
+            "recall_mean": 0.044837,
+            "recall_std": 0.199139,
+            "ndcg_mean": 0.026133,
+            "ndcg_std": 0.121562,
+            "map_mean": 0.018564,
+            "map_std": 0.100147,
+            "catalog_coverage": 0.018845,
+            "unique_items_recommended": 3872
+          },
+          "@20": {
+            "precision_mean": 0.003527,
+            "precision_std": 0.013798,
+            "recall_mean": 0.051745,
+            "recall_std": 0.212081,
+            "ndcg_mean": 0.027825,
+            "ndcg_std": 0.122702,
+            "map_mean": 0.018934,
+            "map_std": 0.100163,
+            "catalog_coverage": 0.033324,
+            "unique_items_recommended": 6847
+          }
+        }
+      },
+      "val_tx_only": {
+        "n_evaluated_users": 214,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.01215,
+            "precision_std": 0.051538,
+            "recall_mean": 0.04704,
+            "recall_std": 0.206058,
+            "ndcg_mean": 0.030832,
+            "ndcg_std": 0.139009,
+            "map_mean": 0.023598,
+            "map_std": 0.119882,
+            "catalog_coverage": 0.004117,
+            "unique_items_recommended": 846
+          },
+          "@10": {
+            "precision_mean": 0.007944,
+            "precision_std": 0.030302,
+            "recall_mean": 0.058037,
+            "recall_std": 0.228495,
+            "ndcg_mean": 0.034107,
+            "ndcg_std": 0.141593,
+            "map_mean": 0.024629,
+            "map_std": 0.120016,
+            "catalog_coverage": 0.007729,
+            "unique_items_recommended": 1588
+          },
+          "@20": {
+            "precision_mean": 0.004206,
+            "precision_std": 0.01547,
+            "recall_mean": 0.060374,
+            "recall_std": 0.230437,
+            "ndcg_mean": 0.034429,
+            "ndcg_std": 0.141488,
+            "map_mean": 0.02457,
+            "map_std": 0.119932,
+            "catalog_coverage": 0.013983,
+            "unique_items_recommended": 2873
+          }
+        }
+      }
+    },
+    "1.0": {
+      "alpha": 1.0,
+      "fallback_info": {
+        "alpha": 1.0,
+        "total_users": 567,
+        "users_needing_fallback": 96,
+        "fallback_rate_pct": 16.93
+      },
+      "val_primary": {
+        "n_evaluated_users": 567,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.007055,
+            "precision_std": 0.038759,
+            "recall_mean": 0.02814,
+            "recall_std": 0.160244,
+            "ndcg_mean": 0.019018,
+            "ndcg_std": 0.110588,
+            "map_mean": 0.014785,
+            "map_std": 0.095028,
+            "catalog_coverage": 0.009296,
+            "unique_items_recommended": 1910
+          },
+          "@10": {
+            "precision_mean": 0.006349,
+            "precision_std": 0.025791,
+            "recall_mean": 0.049246,
+            "recall_std": 0.20998,
+            "ndcg_mean": 0.02614,
+            "ndcg_std": 0.118522,
+            "map_mean": 0.017574,
+            "map_std": 0.096356,
+            "catalog_coverage": 0.016406,
+            "unique_items_recommended": 3371
+          },
+          "@20": {
+            "precision_mean": 0.00388,
+            "precision_std": 0.014636,
+            "recall_mean": 0.058947,
+            "recall_std": 0.227406,
+            "ndcg_mean": 0.028596,
+            "ndcg_std": 0.120438,
+            "map_mean": 0.018171,
+            "map_std": 0.096424,
+            "catalog_coverage": 0.02742,
+            "unique_items_recommended": 5634
+          }
+        }
+      },
+      "val_tx_only": {
+        "n_evaluated_users": 214,
+        "metrics": {
+          "@5": {
+            "precision_mean": 0.01028,
+            "precision_std": 0.04821,
+            "recall_mean": 0.037695,
+            "recall_std": 0.184136,
+            "ndcg_mean": 0.025944,
+            "ndcg_std": 0.130743,
+            "map_mean": 0.020249,
+            "map_std": 0.115527,
+            "catalog_coverage": 0.003718,
+            "unique_items_recommended": 764
+          },
+          "@10": {
+            "precision_mean": 0.007944,
+            "precision_std": 0.030302,
+            "recall_mean": 0.058037,
+            "recall_std": 0.228495,
+            "ndcg_mean": 0.032475,
+            "ndcg_std": 0.136945,
+            "map_mean": 0.022782,
+            "map_std": 0.116395,
+            "catalog_coverage": 0.006853,
+            "unique_items_recommended": 1408
+          },
+          "@20": {
+            "precision_mean": 0.004439,
+            "precision_std": 0.015779,
+            "recall_mean": 0.065047,
+            "recall_std": 0.239141,
+            "ndcg_mean": 0.03402,
+            "ndcg_std": 0.137686,
+            "map_mean": 0.023073,
+            "map_std": 0.116345,
+            "catalog_coverage": 0.011978,
+            "unique_items_recommended": 2461
+          }
+        }
+      }
+    }
+  }
+}

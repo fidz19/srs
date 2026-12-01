@@ -1,0 +1,7 @@
+{
+  "categoryid_weight": 1.0,
+  "parentid_weight": 0.6,
+  "root_categoryid_weight": 0.3,
+  "metadata_coverage_train_pct": 78.72,
+  "feature_dims": 1361
+}
