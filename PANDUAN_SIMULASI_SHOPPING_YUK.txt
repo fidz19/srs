@@ -3,6 +3,43 @@ PANDUAN PENGGUNAAN SIMULASI E-COMMERCE "SHOPPING-YUK"
 (ShopWise Recommendation System — Retailrocket Live Simulator)
 ================================================================================
 
+0. PRASYARAT & PAKET PYTHON YANG PERLU DISIAPKAN
+--------------------------------------------------------------------------------
+Proyek ini menggunakan Python 3.12+ (virtual environment tersedia di `.venv`).
+
+A. Wajib untuk Web Simulasi SHOPPING-YUK (webapp/server.py):
+   - numpy       : Komputasi matriks sparse & inferensi real-time (CF/CBF/Hybrid)
+   - pandas      : Pengolahan katalog & metadata item/visitor
+   - pyarrow     : Membaca file dataset format .parquet
+   - starlette   : Web & REST API framework ringan
+   - uvicorn     : ASGI server untuk menjalankan aplikasi web
+
+   Perintah instalasi (jika setup ulang di environment baru):
+     pip install numpy pandas pyarrow starlette uvicorn
+
+B. Tambahan untuk Dashboard Riset & Benchmark (dashboard/pages/app.py):
+   - streamlit   : Framework dashboard interaktif
+   - plotly      : Visualisasi grafik evaluasi & benchmark
+
+   Perintah instalasi:
+     pip install streamlit plotly
+
+C. Opsional — Hanya jika menjalankan ulang Training Offline / Preprocessing /
+   Benchmark Big Data (src/preprocessing/, src/recommendation/item_cf.py, dll.):
+   - scipy        : Operasi sparse matrix offline
+   - scikit-learn : Normalisasi vektor L2 offline
+   - pyspark      : Pipeline preprocessing & benchmark Apache Spark
+                    (membutuhkan Java JDK terpasang di sistem)
+   - psutil       : Pemantauan penggunaan memori (Peak RSS) saat benchmark
+
+   Perintah instalasi:
+     pip install scipy scikit-learn pyspark psutil
+
+Catatan:
+- Paket pada poin A dan B sudah terpasang di `.venv` proyek ini, sehingga
+  simulasi SHOPPING-YUK dan dashboard Streamlit bisa langsung dijalankan.
+
+
 1. RINGKASAN
 --------------------------------------------------------------------------------
 SHOPPING-YUK adalah aplikasi web storefront e-commerce interaktif yang terhubung
@@ -18,8 +55,7 @@ vektor interaksi pengguna diperbarui secara instan dan daftar rekomendasi
 2. CARA MENJALANKAN APLIKASI
 --------------------------------------------------------------------------------
 Pastikan terminal berada di folder root proyek:
-    cd /home/fidz/Project/srs
-
+   
 A. Menjalankan Webapp SHOPPING-YUK (Port 8000):
     .venv/bin/uvicorn webapp.server:app --host 127.0.0.1 --port 8000
 
