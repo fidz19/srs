@@ -1,0 +1,141 @@
+================================================================================
+PANDUAN PENGGUNAAN SIMULASI E-COMMERCE "SHOPPING-YUK"
+(ShopWise Recommendation System — Retailrocket Live Simulator)
+================================================================================
+
+1. RINGKASAN
+--------------------------------------------------------------------------------
+SHOPPING-YUK adalah aplikasi web storefront e-commerce interaktif yang terhubung
+langsung (real-time) ke mesin rekomendasi berbasis dataset Retailrocket
+(205.468 item kandidat, 1,03 juta user training, dan 1.361 dimensi fitur
+hierarki kategori).
+
+Setiap kali pengguna melakukan aksi View, Add to Cart, atau Buy/Checkout,
+vektor interaksi pengguna diperbarui secara instan dan daftar rekomendasi
+"Recommended for you." dihitung ulang secara langsung (tanpa reload halaman).
+
+
+2. CARA MENJALANKAN APLIKASI
+--------------------------------------------------------------------------------
+Pastikan terminal berada di folder root proyek:
+    cd /home/fidz/Project/srs
+
+A. Menjalankan Webapp SHOPPING-YUK (Port 8000):
+    .venv/bin/uvicorn webapp.server:app --host 127.0.0.1 --port 8000
+
+   Tunggu ~2 detik sampai matriks sparse selesai dimuat, lalu buka di browser:
+    http://127.0.0.1:8000
+
+B. (Opsional) Menjalankan Dashboard Riset & Benchmark Streamlit (Port 8501):
+   Buka terminal terpisah, lalu jalankan:
+    .venv/bin/streamlit run dashboard/pages/app.py
+
+   Buka di browser:
+    http://localhost:8501
+
+C. Menghentikan Server:
+   Tekan Ctrl + C di terminal tempat server berjalan.
+
+
+3. ALUR PENGGUNAAN & SIMULASI
+--------------------------------------------------------------------------------
+A. Simulasi Cold-Start -> Warm-Start (Mode Guest)
+   1. Saat web pertama kali dibuka, persona default adalah "Guest Shopper
+      (Cold-Start · 0 history)".
+   2. Pada kondisi ini, status di Control Lab menunjukkan:
+      "Cold-Start (Popularity Fallback)".
+      Rak "Recommended for you." (area hijau pistachio) menampilkan item
+      paling populer sebagai fallback.
+   3. Scroll ke bagian "Browse the catalog." dan klik salah satu aksi:
+      - View        : Membuka modal detail produk + mencatat event 'view'.
+      - Add to Cart : Memasukkan produk ke keranjang + mencatat 'addtocart'.
+      - Buy         : Membeli langsung + mencatat event 'transaction'.
+   4. Seketika status berubah menjadi "Warm-Start · HYBRID (alpha=0.30)" dan
+      rak "Recommended for you." langsung diperbarui secara real-time.
+   5. Kartu peringkat #1 disorot hijau Aloe ("Top Match") beserta rincian skor
+      CF, CBF, dan skor Hybrid.
+
+B. Simulasi Warm-Start dengan Pengguna Asli Retailrocket (Existing Visitor)
+   1. Di panel "REAL-TIME RECSYS CONTROL LAB", ubah dropdown "Shopper Persona"
+      dari Guest ke salah satu dari 50 Existing Visitor (misal Visitor #1150086).
+   2. Mesin rekomendasi langsung memuat riwayat interaksi training asli milik
+      visitor tersebut dan menampilkan rekomendasi personalnya.
+   3. Scroll ke bagian bawah ("Persona Training History") untuk melihat daftar
+      item yang pernah dilihat/dibeli visitor tersebut pada periode training.
+   4. Anda tetap bisa menambahkan klik baru di sesi ini untuk melihat bagaimana
+      rekomendasi beradaptasi lebih lanjut.
+
+C. Eksplorasi Katalog & Quick-View Modal (Similar Items)
+   1. Gunakan bar filter departemen di atas katalog untuk menyaring produk
+      berdasarkan kategori utama (root_categoryid).
+   2. Gunakan kolom pencarian untuk mencari Item ID asli Retailrocket
+      (misalnya: 5411) atau nama departemen.
+   3. Centang/hapus centang "In stock only" untuk memfilter item dengan
+      status available == 1.
+   4. Klik gambar/judul produk atau tombol "View" untuk membuka modal detail
+      yang berisi metadata asli Retailrocket (Item ID, Category ID, Root
+      Category, Availability) serta 4 "Similar Items" berbasis Hybrid (a=0.30).
+
+D. Simulasi Keranjang Belanja (Cart) & Checkout
+   1. Klik "Add to Cart" pada produk di katalog, rak rekomendasi, atau modal.
+   2. Klik tombol "Cart" di pojok kanan atas navbar untuk membuka Cart Drawer.
+   3. Klik "Checkout & Log Transactions" untuk mengonversi seluruh isi
+      keranjang menjadi event 'transaction' sekaligus memperbarui rekomendasi.
+
+E. Eksperimen Model & Parameter di RecSys Control Lab
+   - Algorithm:
+       * Hybrid (CF + CBF)    : Model terbaik terkunci (default).
+       * Item-Based CF        : Hanya kemiripan kolaboratif antar-item.
+       * Content-Based (CBF)  : Hanya kemiripan hierarki kategori item.
+       * Popularity Baseline  : Hanya item terpopuler.
+   - Implicit Weight (bobot view : addtocart : transaction):
+       * W1 (1 : 1 : 1)       : Skema bobot terbaik terkunci di validasi.
+       * W2 (1 : 2 : 3)
+       * W3 (1 : 3 : 5)
+       * W4 (1 : 5 : 10)
+       * view_only (1 : 0 : 0)
+   - Hybrid Alpha (0.00 s.d. 1.00):
+       * 0.00 = 100% CBF, 1.00 = 100% CF, default terkunci = 0.30.
+   - Reset Session:
+       * Mengosongkan log interaksi sesi, keranjang, dan metrik klik.
+
+F. Memantau Log Event & Metrik Sesi
+   - Badge "Rec Clicks" di Control Lab mencatat rasio klik yang berasal dari
+     rak rekomendasi dibanding total klik sesi.
+   - Tabel "Live Session Event Log" di bagian bawah menampilkan kronologi
+     event (view / addtocart / transaction), item terkait, dan sumber klik
+     (catalog / recommendation / modal / checkout).
+
+
+4. CATATAN TENTANG DATA RETAILROCKET
+--------------------------------------------------------------------------------
+Dataset Retailrocket bersifat anonim (tidak memiliki nama produk, foto asli,
+atau harga). Oleh karena itu:
+- Nama produk, ilustrasi studio, dan harga IDR pada tampilan SHOPPING-YUK
+  adalah display layer deterministik agar simulasi terasa seperti e-commerce
+  sungguhan.
+- Seluruh perhitungan rekomendasi tetap menggunakan ID asli (itemid),
+  kategori asli (categoryid, root_categoryid), status stok asli (available),
+  dan matriks interaksi asli dari hasil feature engineering proyek ini.
+
+
+5. REFERENSI ENDPOINT API (BACKEND STARLETTE)
+--------------------------------------------------------------------------------
+- GET  /                              : Halaman utama SHOPPING-YUK
+- GET  /api/bootstrap                 : Metadata departemen, 50 demo visitors,
+                                        dan konfigurasi terkunci
+- GET  /api/catalog                   : Browsing katalog (filter, search, sort,
+                                        pagination)
+- GET  /api/item/{item_idx}           : Detail item & 4 Similar Items
+- GET  /api/visitor/{visitorid}/history : Riwayat training visitor terpilih
+- POST /api/recommend                 : Inferensi rekomendasi real-time
+
+
+6. TROUBLESHOOTING SINGKAT
+--------------------------------------------------------------------------------
+- Port 8000 sudah dipakai:
+  Jalankan di port lain, misalnya:
+    .venv/bin/uvicorn webapp.server:app --host 127.0.0.1 --port 8080
+- Tampilan CSS/JS lama masih tersimpan di cache browser:
+  Lakukan hard refresh dengan Ctrl + Shift + R.
+================================================================================
