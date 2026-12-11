@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHOPPING-YUK — Live E-Commerce Recommendation Storefront</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- TRACK 1: CINEMATIC DARK NAVBAR -->
+  <header class="nav-bar-dark">
+    <div class="nav-inner">
+      <a href="#top" class="brand-wordmark">
+        <span class="brand-dot"></span>
+        SHOPPING-YUK
+      </a>
+      <nav class="nav-links">
+        <a href="#recommended" class="nav-link">Recommended</a>
+        <a href="#catalog" class="nav-link">Catalog</a>
+        <a href="#engine-lab" class="nav-link">Engine Lab</a>
+        <a href="#activity" class="nav-link">Session Log</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#engine-lab" class="btn btn-outline-on-dark btn-sm" id="navPersonaPill">Guest Mode</a>
+        <button type="button" class="btn btn-outline-on-dark btn-sm" id="openCartBtn">
+          Cart <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TRACK 1: CINEMATIC DARK HERO -->
+  <section class="hero-cinematic" id="top">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow-dark">SHOPPING-YUK · RETAILROCKET LIVE SIMULATOR</p>
+          <h1 class="display-xxl">Commerce that learns every click.</h1>
+          <p class="hero-lead">
+            Simulasi toko online real-time yang ditenagai oleh model Hybrid Recommendation
+            (Item-CF + Category Hierarchy CBF) langsung di atas 205 ribu katalog produk Retailrocket.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-outline-on-dark">Explore Storefront</a>
+            <a href="#recommended" class="nav-link" style="padding: 12px 10px;">See Live Picks →</a>
+          </div>
+          <div class="hero-meta-strip">
+            <div>
+              <div class="hero-stat-val" id="heroCatalogCount">205,468</div>
+              <div class="hero-stat-label">Candidate Items</div>
+            </div>
+            <div>
+              <div class="hero-stat-val">α = 0.30</div>
+              <div class="hero-stat-label">Locked Hybrid Blend</div>
+            </div>
+            <div>
+              <div class="hero-stat-val" id="heroLatency">—</div>
+              <div class="hero-stat-label">Live Inference Latency</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-feature-cinematic">
+          <div class="cinematic-frame">
+            <div class="cinematic-frame-top">
+              <span>LIVE RANKING SIGNAL</span>
+              <span class="mono" id="heroStatusTag">COLD-START</span>
+            </div>
+            <div class="cinematic-visual-bars" id="heroBars">
+              <div class="cinematic-bar" style="height: 36%;"></div>
+              <div class="cinematic-bar" style="height: 54%;"></div>
+              <div class="cinematic-bar active" style="height: 92%;"></div>
+              <div class="cinematic-bar" style="height: 70%;"></div>
+              <div class="cinematic-bar" style="height: 48%;"></div>
+              <div class="cinematic-bar" style="height: 62%;"></div>
+              <div class="cinematic-bar" style="height: 28%;"></div>
+            </div>
+            <div class="cinematic-frame-bottom">
+              <div class="cinematic-caption">
+                Setiap aksi <strong>View</strong>, <strong>Add to Cart</strong>, dan <strong>Checkout</strong>
+                memperbarui profil sparse Anda secara instan.
+              </div>
+              <span class="mono" style="font-size: 13px; color: #ffffff;" id="heroModelLabel">HYBRID · W1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACK 2: TRANSACTIONAL CREAM-LIGHT STOREFRONT -->
+  <main class="track-light">
+    <div class="container">
+
+      <!-- LIVE ENGINE CONTROL PANEL -->
+      <section id="engine-lab" class="engine-bar">
+        <div class="engine-bar-top">
+          <div>
+            <p class="eyebrow-light" style="margin-bottom: 4px;">REAL-TIME RECSYS CONTROL LAB</p>
+            <strong style="font-size: 17px;">Configure Persona, Model &amp; Implicit Weights</strong>
+          </div>
+          <div class="telemetry-row" id="telemetryRow">
+            <span class="pill-tag pill-tag-shade" id="stateTag">Cold-Start (Popularity Fallback)</span>
+            <span class="pill-tag pill-tag-mint mono" id="latencyTag">0 ms</span>
+            <span class="pill-tag pill-tag-shade mono" id="ctrTag">Rec Clicks: 0</span>
+          </div>
+        </div>
+
+        <div class="engine-controls-grid">
+          <div class="field-group">
+            <label class="field-label" for="personaSelect">Shopper Persona</label>
+            <select id="personaSelect" class="select-input">
+              <option value="guest">Guest Shopper (Cold-Start · 0 history)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="modelSelect">Algorithm</label>
+            <select id="modelSelect" class="select-input">
+              <option value="hybrid" selected>Hybrid (CF + CBF)</option>
+              <option value="cf">Item-Based CF</option>
+              <option value="cbf">Content-Based (CBF)</option>
+              <option value="popularity">Popularity Baseline</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="weightSelect">Implicit Weight</label>
+            <select id="weightSelect" class="select-input">
+              <option value="W1" selected>W1 (1 : 1 : 1) — Locked</option>
+              <option value="W2">W2 (1 : 2 : 3)</option>
+              <option value="W3">W3 (1 : 3 : 5)</option>
+              <option value="W4">W4 (1 : 5 : 10)</option>
+              <option value="view_only">View Only (1 : 0 : 0)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="alphaSlider">
+              <span>Hybrid Alpha (CF Share)</span>
+              <span class="mono" id="alphaValue">0.30</span>
+            </label>
+            <input type="range" id="alphaSlider" class="range-input" min="0" max="1" step="0.05" value="0.30" />
+          </div>
+
+          <button type="button" class="btn btn-outline-on-light" id="resetSessionBtn">Reset Session</button>
+        </div>
+      </section>
+
+      <!-- PISTACHIO BAND: LIVE RECOMMENDATIONS -->
+      <section id="recommended" class="section-block">
+        <div class="card-pistachio-band">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow-light">PERSONALIZED IN REAL TIME</p>
+              <h2 class="display-md">Recommended for you.</h2>
+              <p class="section-sub" id="recSubtitle">
+                Belum ada interaksi sesi — menampilkan item paling populer sebagai fallback. Klik produk di katalog untuk mulai personalisasi.
+              </p>
+            </div>
+            <div class="telemetry-row">
+              <span class="pill-tag pill-tag-mint mono" id="recProfileTag">Profile: 0 items</span>
+              <button type="button" class="btn btn-primary-pill btn-sm" id="refreshRecBtn">Refresh Picks</button>
+            </div>
+          </div>
+
+          <div class="product-grid" id="recGrid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- STOREFRONT CATALOG -->
+      <section id="catalog" class="section-block">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow-light">SHOPPING-YUK STOREFRONT</p>
+            <h2 class="display-md">Browse the catalog.</h2>
+            <p class="section-sub" id="catalogCountLabel">Memuat katalog...</p>
+          </div>
+        </div>
+
+        <div class="dept-strip" id="deptStrip">
+          <!-- Department filter pills -->
+        </div>
+
+        <div class="catalog-toolbar">
+          <input
+            type="text"
+            id="searchInput"
+            class="text-input"
+            placeholder="Cari berdasarkan Item ID (mis. 5411) atau nama departemen..."
+          />
+          <select id="sortSelect" class="select-input">
+            <option value="popular" selected>Sort: Most Popular</option>
+            <option value="itemid">Sort: Item ID (Ascending)</option>
+          </select>
+          <label class="checkbox-pill">
+            <input type="checkbox" id="availOnlyCheck" checked />
+            <span>In stock only</span>
+          </label>
+        </div>
+
+        <div class="product-grid" id="catalogGrid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="pagination-bar">
+          <button type="button" class="btn btn-outline-on-light btn-sm" id="prevPageBtn">← Previous</button>
+          <span class="mono" id="pageIndicator">Page 1 / 1</span>
+          <button type="button" class="btn btn-outline-on-light btn-sm" id="nextPageBtn">Next →</button>
+        </div>
+      </section>
+
+      <!-- SESSION EVENT LOG & VISITOR HISTORY -->
+      <section id="activity" class="section-block">
+        <div class="activity-grid">
+          <div class="panel-card">
+            <h3 class="panel-title">Live Session Event Log</h3>
+            <div style="overflow-x: auto;">
+              <table class="log-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Event</th>
+                    <th>Item</th>
+                    <th>Source</th>
+                  </tr>
+                </thead>
+                <tbody id="eventLogBody">
+                  <tr>
+                    <td colspan="4" class="empty-state">Belum ada event sesi. Klik View, Add to Cart, atau Buy pada produk mana pun.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 class="panel-title">Persona Training History</h3>
+            <p class="section-sub" style="margin-bottom: 14px;" id="historySubtitle">
+              Pilih Existing Visitor di Engine Lab untuk melihat riwayat training Retailrocket miliknya.
+            </p>
+            <div id="visitorHistoryList" class="empty-state">
+              Mode Guest aktif (0 riwayat training).
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- TRACK 1: CINEMATIC DARK FOOTER -->
+  <footer class="footer-dark">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-wordmark" style="margin-bottom: 14px;">
+            <span class="brand-dot"></span>
+            SHOPPING-YUK
+          </div>
+          <p>
+            Interactive e-commerce recommendation simulator built on the Retailrocket implicit-feedback dataset
+            (2.76M events · 205,468 candidate items).
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Locked Model</h4>
+          <p>Item-CF Scheme: W1 (1:1:1)</p>
+          <p>Hybrid Blend: α = 0.30</p>
+          <p>CBF Dims: 1,361 hierarchy features</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="#recommended">Live Recommendations</a>
+          <a href="#catalog">Product Catalog</a>
+          <a href="#engine-lab">RecSys Control Lab</a>
+          <a href="#activity">Session Event Log</a>
+        </div>
+        <div class="footer-col">
+          <h4>Research Dashboard</h4>
+          <a href="http://localhost:8501" target="_blank" rel="noopener">Open Streamlit Analytics (8501)</a>
+          <p>Evaluasi NDCG@10, Recall@20 &amp; Benchmark Pandas vs PySpark.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>SHOPPING-YUK · Powered by ShopWise Recommendation Engine</span>
+        <span class="mono">Display titles &amp; IDR prices are deterministic storefront labels over authentic Retailrocket Item IDs.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT QUICK-VIEW MODAL -->
+  <div class="overlay" id="itemModalOverlay">
+    <div class="modal-panel">
+      <div class="drawer-header" style="margin-bottom: 20px;">
+        <div>
+          <span class="product-dept" id="modalDept">DEPARTMENT</span>
+          <h3 class="panel-title" style="margin: 4px 0 0;" id="modalTitle">Product Title</h3>
+        </div>
+        <button type="button" class="btn btn-outline-on-light btn-sm" id="closeModalBtn">Close</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER CART DRAWER -->
+  <div class="drawer-overlay" id="cartDrawerOverlay">
+    <aside class="cart-drawer">
+      <div class="drawer-header">
+        <h3 class="panel-title" style="margin: 0;">Your Cart</h3>
+        <button type="button" class="btn btn-outline-on-light btn-sm" id="closeCartBtn">Close</button>
+      </div>
+      <div class="drawer-body" id="cartBody">
+        <div class="empty-state">Keranjang masih kosong.</div>
+      </div>
+      <div class="drawer-footer">
+        <div class="subtotal-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">Rp 0</span>
+        </div>
+        <button type="button" class="btn btn-aloe-pill" id="checkoutBtn" disabled>
+          Checkout &amp; Log Transactions
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/product_art.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
